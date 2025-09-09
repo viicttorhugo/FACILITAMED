@@ -1,0 +1,27 @@
+@echo off
+echo ==============================================
+echo   COMPILANDO FACILITAMED PARA EXECUTAVEL
+echo ==============================================
+
+REM Caminho da sua logo .ico
+set ICON=assets\facilitamed.ico
+
+REM Nome final do executavel
+set NAME=FacilitaMed
+
+REM Arquivo principal
+set MAIN=main.py
+
+REM Rodando PyInstaller
+pyinstaller --clean --onefile --noconsole ^
+  --icon=%ICON% ^
+  --name=%NAME% ^
+  --add-data "assets;assets" ^
+  --add-data "data;data" ^
+  %MAIN%
+
+echo ==============================================
+echo   COMPILACAO FINALIZADA!
+echo   Arquivo gerado em: dist\%NAME%.exe
+echo ==============================================
+pause
